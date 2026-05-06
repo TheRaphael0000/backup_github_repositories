@@ -25,4 +25,5 @@ while read -r line; do
 
 done < <(curl -s https://api.github.com/users/$GITHUB_USER/repos?per_page=1000 | jq -c '.[]')
 
-brog create 
+
+borg create /mnt/samba/backups/github_repositories::{now} bundles
